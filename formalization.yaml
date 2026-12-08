@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA)"
+  description: >-
+    Zero-Mathlib, module-system Lean 4.35.0 formalization of seven exact
+    universal and small-N head-complexity theorems for pure single-layer
+    Multihead Attention with fixed CLS query and linear readout (explicitly
+    without an MLP/FFN layer) over Boolean inputs {0,1}^N, modeled with
+    arbitrary unbounded integer per-position-bit scores and scalar readout
+    values (AttnHead N) under both Unique-Hard Attention (UHA, leftmost
+    argmax) and Average-Hard Attention (AHA, exact uniform rational average
+    over all argmax positions via RatQ). In MHAHeadComplexity/Challenge.lean,
+    the seven compared formal conclusions are:
+    (1) uha_xor_head_lower_bound: for all N > 0, any H-head UHA circuit
+    computing xorFn satisfies N <= H;
+    (2) uha_threshold_head_lower_bound: for all N > 0 and 1 <= k <= N, any
+    H-head UHA circuit computing threshFn k satisfies min k (N - k + 1) <= H;
+    (3) uha_threshold_two_exact_upper_bound: for all N >= 3, there exists a
+    2-head UHA circuit computing threshFn 2;
+    (4) aha_threshold_one_head_upper_bound: for all N > 0 and 1 <= k <= N,
+    there exists a 1-head AHA circuit computing threshFn k;
+    (5) aha_xor_one_head_impossible: for all N >= 2, no 1-head AHA circuit
+    computes xorFn;
+    (6) nope_aha_xor_unbounded_heads_impossible: for all N >= 4 and every H,
+    no position-invariant (isPositionInvariant) H-head AHA circuit computes
+    xorFn; and
+    (7) uha_xor_exact_small_tightness: there exist a 2-head UHA circuit
+    computing xorFn on N = 2 and a 3-head UHA circuit computing xorFn on
+    N = 3.
+    As separate informal consequences outside the compared Lean types:
+    clearing common positive denominators maps any finite rational-weight
+    pure CLS-attention circuit into an equivalent integer-weight AttnHead N
+    circuit; setting k = floor(N/2) + 1 in Theorem 2 yields an unbounded
+    ceil(N/2) vs. 1 separation between UHA and AHA on Majority (combining
+    Theorems 2 and 4); and since strict-score UHA circuits have unique
+    argmax winners, the 2-head XOR_2 witness also yields an AHA realization
+    matching Theorem 5. All concrete witness circuits reside strictly inside
+    MHAHeadComplexity/Solution.lean.
+  authors:
+    - "Yassir Essai"
+  responsible_maintainers:
+    - "Yassir Essai"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CC"
+    - "cs.LG"
+    - "cs.LO"
+  msc2020:
+    - "68Q06"
+    - "68T07"
+
+sources:
+  - title: "Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA)"
+    type: "original-proof"
+    authors:
+      - "Yassir Essai"
+    relationship: "other"
+    note: >-
+      Original zero-Mathlib Lean 4.35.0 formalization of exact head-count
+      lower bounds, upper bounds, and UHA-vs-AHA / NoPE-vs-PE separations for
+      pure single-layer CLS-readout attention circuits on parity and threshold
+      functions.
+  - title: "Theoretical Limitations of Self-Attention in Neural Sequence Models"
+    type: "paper"
+    authors:
+      - "Michael Hahn"
+    id: "arXiv:1906.06755"
+    location: "https://arxiv.org/abs/1906.06755"
+    relationship: "background"
+    note: >-
+      Foundational analysis of hard-attention and soft-attention limitations
+      on parity and formal languages (TACL 2020).
+  - title: "Formal Language Recognition by Hard Attention Transformers: Perspectives from Circuit Complexity"
+    type: "paper"
+    authors:
+      - "Yiding Hao"
+      - "Dana Angluin"
+      - "Robert Frank"
+    id: "arXiv:2204.06618"
+    location: "https://arxiv.org/abs/2204.06618"
+    relationship: "background"
+    note: >-
+      Established circuit-complexity characterizations of Unique-Hard
+      Attention (UHAT) and Average-Hard Attention (AHAT) transformers (TACL 2022).
+  - title: "Logical Languages Accepted by Transformer Encoders with Hard Attention"
+    type: "paper"
+    authors:
+      - "Pablo Barceló"
+      - "Alexander Kozachinskiy"
+      - "Anthony Widjaja Lin"
+      - "Vladimir Podolskii"
+    id: "arXiv:2310.09064"
+    location: "https://arxiv.org/abs/2310.09064"
+    relationship: "background"
+    note: >-
+      Characterized expressivity distinctions between leftmost-unique and
+      average-hard attention mechanisms (ICLR 2024).
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All seven compared theorems hold strictly for the pure single-layer
+    CLS-readout attention model defined in Challenge.lean (AttnHead N,
+    MHACircuit N H, uhaComputes, ahaComputes) with NO post-attention MLP/FFN
+    layer and unbounded integer scores and scalar readout values. Adding a
+    nonlinear MLP/FFN after attention invalidates the pure-attention parity
+    lower bounds (since one uniform AHA head computes Hamming weight and an
+    MLP can then compute parity). The compared Lean types quantify over Int
+    scores/values; equivalence to finite rational weights via clearing common
+    positive denominators is noted separately as an informal consequence.
+    Novelty relative to unpublished or folklore circuit-complexity notes is
+    not claimed beyond the cited literature.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon"
+      hardware: "Google Colab Pro High-RAM 8-core CPU (51 GB RAM) driven from a 4 GB RAM Chromebook"
+      spend_usd: "subscription-based"
+      notes: >-
+        Human author directed problem selection, mathematical scope
+        calibration (pure attention without MLP/FFN, exact UHA vs AHA and
+        NoPE separations), dual independent C++17/Python verification, and
+        Palomar alignment audit; Gemini assisted with Lean 4.35.0 proof
+        drafting and Colab packaging.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states existential upper-bound theorems without naming
+    internal witness circuits (thresh2UHA, threshAHA, xor2UHA, xor3UHA) in
+    the formal conclusions. Average-Hard Attention averages are represented
+    via a zero-Mathlib exact rational type RatQ (num : Int, den : Nat,
+    with positive denominator proved in Solution.lean) rather than importing Mathlib.Data.Rat. Scores and readout
+    values are modeled directly as arbitrary unbounded Int functions
+    (Fin N -> Bool -> Int) rather than explicit Q/K/V matrix factorizations
+    over Rat or Real; the reduction from arbitrary-dimension rational Q/K/V
+    CLS-attention to integer per-position-bit tables is an informal remark
+    outside the compared Lean statements.
+
+alignment:
+  namespace: "MHAHeadComplexity"
+  statements:
+    - source: "Original Theorem 1 (Universal UHA Parity Lower Bound)"
+      lean: "MHAHeadComplexity.uha_xor_head_lower_bound"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        For all N > 0, H, and UHA circuit circ : MHACircuit N H satisfying
+        uhaComputes hN circ xorFn, N <= H.
+      informal_proof_account: >-
+        Proven in Solution.lean by unified subcube-freezing induction on H
+        showing H heads can be frozen to constants by fixing at most H bits,
+        leaving a free coordinate whose flip changes parity without changing
+        the logit whenever H < N.
+    - source: "Original Theorem 2 (Universal UHA Threshold Lower Bound)"
+      lean: "MHAHeadComplexity.uha_threshold_head_lower_bound"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        For all N > 0, H, 1 <= k <= N, and UHA circuit circ satisfying
+        uhaComputes hN circ (threshFn k), min k (N - k + 1) <= H.
+      informal_proof_account: >-
+        Proven in Solution.lean from the same subcube-freezing lemma by
+        comparing the all-false and all-true completions of the frozen subcube.
+    - source: "Original Theorem 3 (Universal 2-Head UHA Upper Bound for THRESH_{N,2})"
+      lean: "MHAHeadComplexity.uha_threshold_two_exact_upper_bound"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        For all N >= 3, there exists circ : MHACircuit N 2 satisfying
+        uhaComputes _ circ (threshFn 2).
+      informal_proof_account: >-
+        Witnessed inside Solution.lean by thresh2UHA (leftmost-1 vs
+        rightmost-1 index subtraction 2*(i_max - i_min) - 1).
+    - source: "Original Theorem 4 (Universal 1-Head AHA Upper Bound for THRESH_{N,k})"
+      lean: "MHAHeadComplexity.aha_threshold_one_head_upper_bound"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        For all N > 0 and 1 <= k <= N, there exists circ : MHACircuit N 1
+        satisfying ahaComputes hN circ (threshFn k).
+      informal_proof_account: >-
+        Witnessed inside Solution.lean by threshAHA (uniform zero-score head
+        with value 2*N on bit 1 and bias -(2*k - 1)).
+    - source: "Original Theorem 5 (Universal 1-Head AHA Parity Impossibility)"
+      lean: "MHAHeadComplexity.aha_xor_one_head_impossible"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        For all N >= 2 and 1-head circuit circ : MHACircuit N 1,
+        ¬ ahaComputes _ circ xorFn.
+      informal_proof_account: >-
+        Proven in Solution.lean by partitioning coordinates relative to the
+        global maximum score M into NONE, BOTH, and ONE and deriving exact
+        integer sign contradictions on 2, 3, or 4 hypercube vertices.
+    - source: "Original Theorem 6 (Universal NoPE AHA Unbounded-Head Parity Impossibility)"
+      lean: "MHAHeadComplexity.nope_aha_xor_unbounded_heads_impossible"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        For all N >= 4, all H, and any circuit circ : MHACircuit N H
+        satisfying isPositionInvariant circ, ¬ ahaComputes _ circ xorFn.
+      informal_proof_account: >-
+        Proven in Solution.lean by showing every position-invariant AHA head
+        satisfies out(x1) + out(x3) = 2 * out(x2) in RatQ.eqv on prefix
+        inputs of Hamming weights 1, 2, 3, contradicting alternating parity signs.
+    - source: "Original Theorem 7 (Exact Small-N UHA Parity Tightness Witnesses)"
+      lean: "MHAHeadComplexity.uha_xor_exact_small_tightness"
+      module: "MHAHeadComplexity.Challenge"
+      status: "proved"
+      formal_statement: >-
+        Existential conjunction asserting a 2-head UHA circuit computing
+        xorFn on N = 2 and a 3-head UHA circuit computing xorFn on N = 3.
+      informal_proof_account: >-
+        Witnessed inside Solution.lean by explicit integer circuits xor2UHA
+        and xor3UHA discharged via kernel decide.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified on leanprover/lean4:v4.35.0 (module system) with zero Mathlib
+    dependencies, zero sorry in Solution.lean, zero native_decide, exact
+    Challenge/Solution kernel Expr equality, #print axioms strictly within
+    {propext, Quot.sound, Classical.choice}, lean --trust=0 replay,
+    leanchecker, leanchecker --paranoid, and dual-path C++17 (-Wall -Wextra
+    -Werror) + Python Fraction exact verification (drift == 0).

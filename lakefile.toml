@@ -1,0 +1,6 @@
+name = "mha_head_complexity"
+version = "0.1.0"
+defaultTargets = ["MHAHeadComplexity"]
+
+[[lean_lib]]
+name = "MHAHeadComplexity"

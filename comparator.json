@@ -1,0 +1,18 @@
+{
+  "challenge_module": "MHAHeadComplexity.Challenge",
+  "solution_module": "MHAHeadComplexity.Solution",
+  "theorem_names": [
+    "MHAHeadComplexity.uha_xor_head_lower_bound",
+    "MHAHeadComplexity.uha_threshold_head_lower_bound",
+    "MHAHeadComplexity.uha_threshold_two_exact_upper_bound",
+    "MHAHeadComplexity.aha_threshold_one_head_upper_bound",
+    "MHAHeadComplexity.aha_xor_one_head_impossible",
+    "MHAHeadComplexity.nope_aha_xor_unbounded_heads_impossible",
+    "MHAHeadComplexity.uha_xor_exact_small_tightness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

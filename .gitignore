@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+*.c
+*.o
+verify_mha
+progress.json
