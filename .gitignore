@@ -3,5 +3,8 @@
 *.ilean
 *.c
 *.o
+*.so
+*.a
+*.trace
 verify_mha
 progress.json

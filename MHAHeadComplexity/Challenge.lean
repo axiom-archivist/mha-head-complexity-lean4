@@ -54,10 +54,9 @@ def finRatSum : (k : Nat) → (Fin k → RatQ) → RatQ
 -- ============================================================================
 
 /-- A single CLS-query attention head over `N` Boolean token positions.
-    Allowing arbitrary per-position-bit scores `score i b` and scalar readout
-    contributions `val i b` subsumes arbitrary embedding dimension `d`,
-    arbitrary `Q, K, V, W_O` rational matrices (after clearing common positive
-    denominators), and arbitrary positional encodings. -/
+    The formal model is exactly the two integer tables `score i b`
+    and `val i b` below. No `Q, K, V, W_O` matrix type over `Rat`
+    or `Real` is formalized in this file. -/
 structure AttnHead (N : Nat) where
   score : Fin N → Bool → Int
   val : Fin N → Bool → Int
@@ -131,27 +130,26 @@ theorem uha_xor_head_lower_bound {N H : Nat} (hN : 0 < N)
     N ≤ H := by
   sorry
 
-/-- Theorem 2 (Universal UHA Threshold / Majority Lower Bound):
+/-- Theorem 2 (Universal UHA Threshold Lower Bound):
     For every `N >= 1` and `1 <= k <= N`, any pure single-layer UHA circuit
     computing `THRESH_{N, k}` requires at least `min k (N - k + 1)` heads.
-    In particular, Majority (`k = N/2 + 1`) requires at least `ceil(N/2)` heads. -/
+    This type states only that bound for the stated `k`. -/
 theorem uha_threshold_head_lower_bound {N H k : Nat} (hN : 0 < N)
     (hk1 : 1 ≤ k) (hkN : k ≤ N)
     (circ : MHACircuit N H) (hcomp : uhaComputes hN circ (threshFn k)) :
     min k (N - k + 1) ≤ H := by
   sorry
 
-/-- Theorem 3 (Universal UHA THRESH_{N, 2} Exact 2-Head Upper Bound):
+/-- Theorem 3 (Universal 2-Head UHA Upper Bound for THRESH_{N, 2}):
     For every `N >= 3`, there exists a 2-head pure UHA circuit computing
-    `THRESH_{N, 2}` (matching Theorem 2 to yield exact equality `H_UHA = 2`). -/
+    `THRESH_{N, 2}`. This type states only that existence claim. -/
 theorem uha_threshold_two_exact_upper_bound {N : Nat} (hN3 : 3 ≤ N) :
     ∃ circ : MHACircuit N 2, uhaComputes (Nat.lt_of_lt_of_le (by decide) hN3) circ (threshFn 2) := by
   sorry
 
-/-- Theorem 4 (Universal AHA Threshold / Majority 1-Head Upper Bound):
+/-- Theorem 4 (Universal 1-Head AHA Upper Bound for THRESH_{N, k}):
     For every `N >= 1` and `1 <= k <= N`, there exists a 1-head pure AHA circuit
-    computing `THRESH_{N, k}` (yielding an unbounded `1` vs `ceil(N/2)`
-    separation between AHA and UHA on Majority across all `N >= 1`). -/
+    computing `THRESH_{N, k}`. This type states only that existence claim. -/
 theorem aha_threshold_one_head_upper_bound {N k : Nat} (hN : 0 < N)
     (hk1 : 1 ≤ k) (hkN : k ≤ N) :
     ∃ circ : MHACircuit N 1, ahaComputes hN circ (threshFn k) := by
@@ -173,10 +171,10 @@ theorem nope_aha_xor_unbounded_heads_impossible {N H : Nat} (hN4 : 4 ≤ N)
     ¬ ahaComputes (Nat.lt_of_lt_of_le (by decide) hN4) circ xorFn := by
   sorry
 
-/-- Theorem 7 (Exact Small-N Parity Tightness Witnesses):
-    There exist explicit 2-head and 3-head pure UHA circuits computing `XOR_2`
-    and `XOR_3`, matching Theorems 1 and 5 to establish exact equalities
-    `H_UHA(XOR_2) = H_AHA(XOR_2) = 2` and `H_UHA(XOR_3) = 3`. -/
+/-- Theorem 7 (Small-N UHA Parity Witnesses):
+    There exists a 2-head pure UHA circuit computing `XOR_2` and a 3-head
+    pure UHA circuit computing `XOR_3`. This type states only those two
+    UHA existence claims; it states no AHA claim and no claim for `N >= 4`. -/
 theorem uha_xor_exact_small_tightness :
     (∃ c2 : MHACircuit 2 2, uhaComputes (by decide) c2 xorFn) ∧
     (∃ c3 : MHACircuit 3 3, uhaComputes (by decide) c3 xorFn) := by
